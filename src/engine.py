@@ -46,7 +46,7 @@ def decode_intent(message):
     return None
 
 def extract_entities(message, intent):
-    entities = {"action": None, "date": None, "time": None, "location": None}
+    entities = {"action": None, "date": None, "time": None, "location": None, "number": None}
     clean_text = message.replace("?", "").replace(".", "").strip()
 
     translation_rules_for_time = config.TRANSLATIONS.get(config.LANG, {"idiomatic_times": {}})
@@ -126,5 +126,11 @@ def extract_entities(message, intent):
         clean_text = re.sub(config.MEMO_PATTERN, "", clean_text).strip()
 
         entities["action"] = clean_text.strip(", ")
+
+    if intent == 'dices':
+        dice_match = re.search(config.NUMBER_PATTERN, message, re.IGNORECASE)
+
+        if dice_match:
+            entities['number'] = dice_match.group(0).strip().lower()
 
     return entities

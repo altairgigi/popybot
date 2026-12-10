@@ -4,7 +4,7 @@ import requests
 import telebot
 import speech_recognition
 from dotenv import load_dotenv
-from src import engine, digest, greet, memo, news, routine, status, voice, weather
+from src import engine, digest, dices, greet, memo, news, routine, status, voice, weather
 import config
 
 load_dotenv()
@@ -40,6 +40,10 @@ def process_message(message, user_text):
             location = entities['location']
             when = entities['date']
             bot.send_message(message.chat.id, weather.get_weather(location, when), parse_mode="HTML")
+
+        elif user_intent == config.INTENTS['dices']:
+            number = entities['number']
+            bot.send_message(message.chat.id, dices.throw(number), parse_mode="HTML")
     else:
         payload = {
             "model": MODEL,
@@ -93,6 +97,10 @@ def clean_memos(message):
 @bot.message_handler(commands = ['delete_memo'])
 def delete_memo(message):
     bot.send_message(message.chat.id, memo.delete_memo(message))
+
+@bot.message_handler(commands = ['dice'])
+def delete_memo(message):
+    bot.send_message(message.chat.id, dices.throw(message))
 
 @bot.message_handler(commands = ['routines'])
 def list_routines(message):
