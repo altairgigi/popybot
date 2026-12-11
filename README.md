@@ -105,6 +105,7 @@ Pay attention to compatibility between dependencies as there might be conflicts.
 * **Live Weather:** Provides current or forecast weather conditions and temperatures for any city.
 * **News Feed:** Provides the RSS feed from your favourite news outlet.
 * **Daily Digest:** Program when to receive a digest of the weather in your city, your daily tasks and short news feed.
+* $\small{\textcolor{cyan}{\textit{*NEW*}}}$ **Dice Roll:** Ask for a coin toss or a dice roll and get the result.
 * **Modular Design:** Modular architecture with complete separation between modules logic, centralized configurations and databases.
 * **NLP Intent Recognition:** Understands what you need thanks to a small-sized model tuned specifically for the bot's functions.
 * **Local Fallback System:** When the bot is not enough it can forward your query to a local model through Ollama (provided you set it up).
@@ -133,6 +134,15 @@ This project was made possible thanks to the following open-source technologies 
 * **[SpeechRecognition](https://github.com/Uberi/speech_recognition)**
 * **[WeatherAPI](https://www.weatherapi.com/)**
 * **[FeedParser](https://feedparser.readthedocs.io/en/latest/#)**
+
+## Troubleshooting
+* I get an error `Resource 'punkt_tab' not found.` when attempting to train the model.
+
+**SOLUTION:** Write this in your shell: 
+```bash
+python -m nltk.downloader punkt_tab
+```
+
 
 ## License
 [GPL3.0](https://choosealicense.com/licenses/gpl-3.0/)

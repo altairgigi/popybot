@@ -50,7 +50,7 @@ def train():
     dataset = BotDataSet(X_train, Y_train)
     train_loader = DataLoader(dataset=dataset, batch_size=batch_size, shuffle=True, num_workers=0)
 
-    model = NeuralNet(input_size, hidden_size, output_size)
+    model = NeuralNet(input_size, hidden_size, output_size).to(device)
 
     criterion = torch.nn.CrossEntropyLoss()
     optimiser = torch.optim.Adam(model.parameters(), lr=learning_rate)
@@ -71,6 +71,8 @@ def train():
             print(f'Epoch [{epoch+1}/{num_epochs}], Loss: {loss.item():.4f}')
     
     print(f'Training complete! Loss: {loss.item():.4f}')
+
+    model.cpu()
 
     data = {
         "model_state": model.state_dict(),

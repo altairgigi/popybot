@@ -47,8 +47,14 @@ def process_message(message, user_text):
     else:
         payload = {
             "model": MODEL,
+            "system": config.SYSTEM_PROMPT,
             "prompt": user_text,
-            "stream": False
+            "stream": False,
+            "think": False,
+            "options": {
+                "num_predict": 150,
+                "temperature": 0.7
+            }
         }
 
         try:
@@ -146,10 +152,13 @@ def voice_handler(message):
         bot.send_message(message.chat.id, config.RESPONSES['voice_connection_issue'])
 
     finally:   
-        if os.path.exists(config.AUDIO_PATH['ogg_path']):
-            os.remove(config.AUDIO_PATH['ogg_path'])
-        if os.path.exists(config.AUDIO_PATH['wav_path']):
-            os.remove(config.AUDIO_PATH['wav_path'])
+        try:
+            if os.path.exists(config.AUDIO_PATH['ogg_path']):
+                os.remove(config.AUDIO_PATH['ogg_path'])
+            if os.path.exists(config.AUDIO_PATH['wav_path']):
+                os.remove(config.AUDIO_PATH['wav_path'])
+        except PermissionError:
+            pass
 
 @bot.message_handler(func=lambda message: True)
 def message_handler(message):

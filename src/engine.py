@@ -128,7 +128,7 @@ def extract_entities(message, intent):
         entities["action"] = clean_text.strip(", ")
 
     if intent == 'dices':
-        dice_match = re.search(config.NUMBER_PATTERN, message, re.IGNORECASE)
+        dice_match = re.search(config.DICES_PATTERN, message, re.IGNORECASE)
 
         if dice_match:
             entities['number'] = dice_match.group(0).strip().lower()

@@ -106,7 +106,7 @@ GREETINGS = {
     "evening": "Buonasera"
 }
 
-#coin toss results
+#dices module
 COIN = {
     "head": "testa",
     "tail": "croce"
@@ -209,3 +209,4 @@ LANGUAGE = "it_IT"
 WEATHER_SERVICE_URL = "https://api.weatherapi.com/v1/current.json"
 FORECAST_SERVICE_URL = "https://api.weatherapi.com/v1/forecast.json"
 NEWS_OUTLET_URL = "https://www.ansa.it/sito/ansait_rss.xml"
+SYSTEM_PROMPT = "Sei un assistente utile e diretto. Rispondi sempre in italiano in massimo 2 o 3 frasi brevi, senza dilungarti."
